@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPhone Ring Nearby</title>
+<style>
+body {
+  background: #101827;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 25px 15px;
+}
+.app {
+  max-width: 420px;
+  margin: auto;
+  padding: 20px;
+}
+.logo { font-size: 65px; }
+h1 { font-size: 27px; }
+p { color: #b8c5d6; }
+button {
+  display: block;
+  width: 100%;
+  padding: 18px;
+  margin: 15px 0;
+  border: 0;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: bold;
+}
+#scan { background: #2585ff; color: white; }
+#ring { background: #20b66a; color: white; }
+#stop { background: #df4444; color: white; }
+#status {
+  margin: 25px 0;
+  color: #83c4ff;
+}
+.note { font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="logo">📱</div>
+  <h1>iPhone Ring Nearby</h1>
+  <p>Il tuo centro di controllo Bluetooth</p>
+
+  <button id="scan">🔵 CERCA DISPOSITIVI</button>
+  <div id="status">Pronto per iniziare</div>
+
+  <button id="ring" disabled>🔔 FAI SQUILLARE</button>
+  <button id="stop" disabled>⏹ FERMA SUONERIA</button>
+
+  <p class="note">
+    I dispositivi devono aver aderito al servizio
+    e autorizzato la ricezione dei comandi.
+  </p>
+</div>
+
+<script>
+const status = document.getElementById("status");
+
+document.getElementById("scan").onclick = () => {
+  status.textContent =
+    "Per il rilevamento Bluetooth serve un'app iOS compatibile.";
+};
+
+document.getElementById("ring").onclick = () => {
+  status.textContent = "Nessun dispositivo autorizzato collegato.";
+};
+
+document.getElementById("stop").onclick = () => {
+  status.textContent = "Comando di arresto richiesto.";
+};
+</script>
+</body>
+</html>
